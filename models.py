@@ -16,3 +16,40 @@ class Customer(db.Model):
         return f'<Customer {self.first_name} {self.last_name}>'
     
     
+class Application(db.Model):
+    __tablename__ = 'applications'
+    id = db.mapped_column(db.Integer, primary_key=True)
+    property_value = db.mapped_column(db.Numeric, nullable=False)
+    mortgage_amount = db.mapped_column(db.Numeric, nullable=False)
+    deposit_amount= db.mapped_column(db.Numeric, nullable=False)
+    mortgage_term = db.mapped_column(db.Integer, nullable=False)
+    application_status = db.mapped_column(db.String(100), nullable=False)
+    application_date = db.mapped_column(db.Date, nullable=False)
+    
+    def __repr__(self):
+        return f'<Application {self.id}>'
+    
+    
+class ApplicationCustomer(db.Model):
+    __tablename__ = 'application_customers'
+    id = db.mapped_column(db.Integer, primary_key=True)
+    customer_id = db.mapped_column(db.Integer, db.ForeignKey('customers.id'), nullable=False)
+    application_id = db.mapped_column(db.Integer, db.ForeignKey('applications.id'), nullable=False)
+    application_type = db.mapped_column(db.String(100), nullable=False)
+    
+    def __repr__(self):
+        return f'<ApplicationCustomer {self.id}>'
+    
+    
+class Document(db.Model):
+    __tablename__ = 'documents'
+    id = db.mapped_column(db.Integer, primary_key=True)
+    application_id = db.mapped_column(db.Integer, db.ForeignKey('applications.id'), nullable=False)
+    document_name = db.mapped_column(db.String(200), nullable=False)
+    document_type= db.mapped_column(db.String(200), nullable=False)
+    document_status = db.mapped_column(db.String(100), nullable=False)
+    date_received = db.mapped_column(db.Date, nullable=False)
+        
+    def __repr__(self):
+        return f'<Document {self.id}>'
+        
