@@ -18,12 +18,33 @@ with app.app_context():
     
 @app.route('/')
 def home():
-    return 'Mortgage DB connected'
+    return render_template('index.html')
 
 @app.route('/customers')
 def customers():
     customers = Customer.query.all()
     return render_template('customers.html', customers=customers)
+
+@app.route('/customers/add', methods=['POST'])
+def add_customer():
+    email = request.form['email'].strip()
+
+    existing_customer = Customer.query.filter_by(email=email).first()
+
+    if existing_customer:
+        return "A customer with this email already exists."
+    
+    db.session.add(Customer(
+        first_name=request.form['first_name'],
+        last_name=request.form['last_name'],
+        phone=request.form['phone'],
+        email=request.form['email'],
+        address=request.form['address'],
+        
+    ))
+    
+    db.session.commit()
+    return redirect(url_for('customers'))
 
 @app.route('/applications')
 def applications():
