@@ -13,6 +13,8 @@ class Customer(db.Model):
     phone = db.mapped_column(db.String(30), nullable=False)
     address = db.mapped_column(db.String(300), nullable=False)
     
+    applications = db.relationship('ApplicationCustomer', back_populates='customer', cascade='all, delete-orphan')
+    
     def __repr__(self):
         return f'<Customer {self.first_name} {self.last_name}>'
     
@@ -27,6 +29,9 @@ class Application(db.Model):
     application_status = db.mapped_column(db.String(100), nullable=False)
     application_date = db.mapped_column(db.Date, nullable=False)
     
+    applicants = db.relationship('ApplicationCustomer', back_populates='application', cascade='all, delete-orphan')
+    documents = db.relationship('Document', back_populates='application', cascade='all, delete-orphan')
+    
     def __repr__(self):
         return f'<Application {self.id}>'
     
@@ -38,6 +43,9 @@ class ApplicationCustomer(db.Model):
     customer_id = db.mapped_column(db.Integer, db.ForeignKey('customers.id'), nullable=False)
     application_id = db.mapped_column(db.Integer, db.ForeignKey('applications.id'), nullable=False)
     applicant_type = db.mapped_column(db.String(100), nullable=False)
+    
+    customer = db.relationship('Customer', back_populates='applications')
+    application = db.relationship('Application', back_populates='applicants')
     
     def __repr__(self):
         return f'<ApplicationCustomer {self.id}>'
@@ -51,6 +59,8 @@ class Document(db.Model):
     document_type= db.mapped_column(db.String(200), nullable=False)
     document_status = db.mapped_column(db.String(100), nullable=False)
     date_received = db.mapped_column(db.Date, nullable=True)
+    
+    application = db.relationship('Application', back_populates='documents')
         
     def __repr__(self):
         return f'<Document {self.id}>'
