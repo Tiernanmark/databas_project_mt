@@ -46,21 +46,29 @@ def add_customer():
     db.session.commit()
     return redirect(url_for('customers'))
 
-@app.route('/customer/add/<int:customer_id>', methods=['GET', 'POST'])
+@app.route('/customers/<int:customer_id>/edit', methods=['GET', 'POST'])
 def customer_edit(customer_id):
     customer = db.get_or_404(Customer, customer_id)
-    
+
     if request.method == 'GET':
-        return render_template('Customer_edit.html', customer=customer)
-    
-    customer.first_name=request.form['first_name']
-    customer.last_name=request.form['last_name']
-    customer.phone=request.form['phone']
-    customer.email=request.form['email']
-    customer.address=request.form['address']
-    
+        return render_template('customer_edit.html', customer=customer)
+
+    customer.first_name = request.form['first_name']
+    customer.last_name = request.form['last_name']
+    customer.phone = request.form['phone']
+    customer.email = request.form['email'].strip()
+    customer.address = request.form['address']
+
     db.session.commit()
     return redirect(url_for('customers'))
+
+@app.route('/customers/<int:customer_id>/delete', methods=['POST'])
+def delete_customer(customer_id):
+    customer = db.get_or_404(Customer, customer_id)
+    db.session.delete(customer)
+    db.session.commit()
+    return redirect(url_for('customers'))
+    
     
 
 @app.route('/applications')
