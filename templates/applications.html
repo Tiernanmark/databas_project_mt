@@ -1,5 +1,36 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 
 {% block content %}
-    <h1>Mortgage Applications</h1>
+
+<section>     <h2>Create Mortgage Application</h2>
+
+<form action="{{ url_for('applications') }}" method="POST" class="card">
+
+    <label for="customer_id">Select Customer</label>
+    <select name="customer_id" id="customer_id" required>
+        <option value="">Choose a customer</option>
+        {% for customer in customers %}
+            <option value="{{ customer.id }}">
+                {{ customer.first_name }} {{ customer.last_name }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <label for="property_value">Property Value (€)</label>
+    <input type="number" name="property_value" id="property_value" required>
+
+    <label for="mortgage_amount">Mortgage Amount (€)</label>
+    <input type="number" name="mortgage_amount" id="mortgage_amount" required>
+
+    <label for="deposit_amount">Deposit Amount (€)</label>
+    <input type="number" name="deposit_amount" id="deposit_amount" required>
+
+    <label for="mortgage_term">Mortgage Term (Years)</label>
+    <input type="number" name="mortgage_term" id="mortgage_term" required>
+
+    <button type="submit">Create Application</button>
+
+</form>
+
+</section>
 {% endblock %}

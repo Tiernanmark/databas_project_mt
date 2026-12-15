@@ -2,7 +2,9 @@ import os
 
 from flask import Flask, render_template, request, redirect, url_for
 
-from models import db, Customer
+from models import db, Customer, Application, ApplicationCustomer
+
+from datetime import date
 
 app = Flask(__name__)
 
@@ -71,9 +73,40 @@ def delete_customer(customer_id):
     
     
 
-@app.route('/applications')
+@app.route('/applications', methods=['GET', 'POST'])
 def applications():
-    return render_template('applications.html')
+    
+    if request.method=='POST':
+        
+        application = Application(
+            property_value=request.form['property_value'],
+            mortgage_amount=request.form['mortgage_amount'],
+            deposit_amount=request.form['deposit_amount'],
+            mortgage_term=request.form['mortgage_term'],
+            application_status='Draft',
+            application_date=date.today()
+        )
+        
+        db.session.add(application)
+        db.session.flush()
+            
+        applicant=ApplicationCustomer(
+            customer_id=request.form['customer_id'],
+            application_id=application.id,
+            applicant_type='Primary'
+        )
+            
+        db.session.add(applicant)
+        db.session.commit()
+            
+        return redirect(url_for('applications'))
+    
+    return render_template(
+        'applications.html',
+        applications=Application.query.all(),
+        customers=Customer.query.all()
+    )
+
 
 @app.route('/documents')
 def documents():
