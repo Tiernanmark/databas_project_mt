@@ -1,36 +1,100 @@
+
 {% extends "base.html" %}
 
 {% block content %}
 
-<section>     <h2>Create Mortgage Application</h2>
+<section>
+    <h2>Create Mortgage Application</h2>
 
-<form action="{{ url_for('applications') }}" method="POST" class="card">
+    <form action="{{ url_for('applications') }}" method="POST" class="card">
 
-    <label for="customer_id">Select Customer</label>
-    <select name="customer_id" id="customer_id" required>
-        <option value="">Choose a customer</option>
-        {% for customer in customers %}
-            <option value="{{ customer.id }}">
-                {{ customer.first_name }} {{ customer.last_name }}
-            </option>
-        {% endfor %}
-    </select>
+        <label for="customer_id">Select Customer</label>
+        <select name="customer_id" id="customer_id" required>
+            <option value="">Choose a customer</option>
 
-    <label for="property_value">Property Value (€)</label>
-    <input type="number" name="property_value" id="property_value" required>
+            {% for customer in customers %}
+                <option value="{{ customer.id }}">
+                    {{ customer.first_name }} {{ customer.last_name }}
+                </option>
+            {% endfor %}
+        </select>
 
-    <label for="mortgage_amount">Mortgage Amount (€)</label>
-    <input type="number" name="mortgage_amount" id="mortgage_amount" required>
+        <label for="property_value">Property Value (€)</label>
+        <input type="number" name="property_value" id="property_value"
+               min="1" step="0.01" required>
 
-    <label for="deposit_amount">Deposit Amount (€)</label>
-    <input type="number" name="deposit_amount" id="deposit_amount" required>
+        <label for="mortgage_amount">Mortgage Amount (€)</label>
+        <input type="number" name="mortgage_amount" id="mortgage_amount"
+               min="1" step="0.01" required>
 
-    <label for="mortgage_term">Mortgage Term (Years)</label>
-    <input type="number" name="mortgage_term" id="mortgage_term" required>
+        <label for="deposit_amount">Deposit Amount (€)</label>
+        <input type="number" name="deposit_amount" id="deposit_amount"
+               min="0" step="0.01" required>
 
-    <button type="submit">Create Application</button>
+        <label for="mortgage_term">Mortgage Term (Years)</label>
+        <input type="number" name="mortgage_term" id="mortgage_term"
+               min="1" max="40" required>
 
-</form>
+        <button type="submit">Create Application</button>
 
+    </form>
 </section>
+
+<section>
+    <h2>Existing Applications</h2>
+
+    <ul>
+        {% for application in applications %}
+
+            <li class="card">
+
+                <strong>Application #{{ application.id }}</strong>
+
+                {% for applicant in application.applicants %}
+                    <div class="muted">
+                        Customer:
+                        {{ applicant.customer.first_name }}
+                        {{ applicant.customer.last_name }}
+                        ({{ applicant.applicant_type }})
+                    </div>
+                {% endfor %}
+
+                <div class="muted">
+                    Property Value: €{{ application.property_value }}
+                </div>
+
+                <div class="muted">
+                    Mortgage Amount: €{{ application.mortgage_amount }}
+                </div>
+
+                <div class="muted">
+                    Deposit: €{{ application.deposit_amount }}
+                </div>
+
+                <div class="muted">
+                    Mortgage Term: {{ application.mortgage_term }} years
+                </div>
+
+                <div class="muted">
+                    Status: {{ application.application_status }}
+                </div>
+
+                <div class="row">
+                    <a href="{{ url_for('view_application', id=application.id) }}">
+                        View
+                    </a>
+
+                    <a href="{{ url_for('edit_application', id=application.id) }}">
+                        Edit
+                    </a>
+                </div>
+
+            </li>
+
+        {% else %}
+            <li class="muted">No applications found.</li>
+        {% endfor %}
+    </ul>
+</section>
+
 {% endblock %}

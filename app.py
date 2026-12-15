@@ -2,7 +2,7 @@ import os
 
 from flask import Flask, render_template, request, redirect, url_for
 
-from models import db, Customer, Application, ApplicationCustomer
+from models import db, Customer, Application, ApplicationCustomer, Document
 
 from datetime import date
 
@@ -21,6 +21,8 @@ with app.app_context():
 @app.route('/')
 def home():
     return render_template('index.html')
+
+# CUSTOMERS
 
 @app.route('/customers')
 def customers():
@@ -71,7 +73,7 @@ def delete_customer(customer_id):
     db.session.commit()
     return redirect(url_for('customers'))
     
-    
+# APPLICATIONS   
 
 @app.route('/applications', methods=['GET', 'POST'])
 def applications():
@@ -107,6 +109,39 @@ def applications():
         customers=Customer.query.all()
     )
 
+@app.route('/applications/<int:id>')
+def view_application(id):
+    
+    application = db.get_or_404(Application, id)
+
+    return render_template(
+        'application_detail.html',
+        application=application,
+        documents=Document.query.filter_by(application_id=id).all()
+    )
+
+@app.route('/applications/<int:id>/edit', methods=['GET', 'POST'])
+def edit_application(id):
+
+    application = db.get_or_404(Application, id)
+
+    if request.method == 'POST':
+
+        application.property_value = request.form['property_value']
+        application.mortgage_amount = request.form['mortgage_amount']
+        application.deposit_amount = request.form['deposit_amount']
+        application.mortgage_term = request.form['mortgage_term']
+
+        db.session.commit()
+
+        return redirect(url_for('view_application', id=id))
+
+    return render_template(
+        'edit_application.html',
+        application=application
+    )
+
+# DOCUMENTS
 
 @app.route('/documents')
 def documents():

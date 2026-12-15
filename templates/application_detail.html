@@ -1,0 +1,97 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section>
+    <h2>Mortgage Application #{{ application.id }}</h2>
+
+    <div class="card">
+
+        <h3>Applicant Details</h3>
+
+        {% for applicant in application.applicants %}
+            <div class="muted">
+                <strong>
+                    {{ applicant.customer.first_name }}
+                    {{ applicant.customer.last_name }}
+                </strong>
+                ({{ applicant.applicant_type }})
+            </div>
+
+            <div class="muted">
+                Email: {{ applicant.customer.email }}
+            </div>
+
+            <div class="muted">
+                Phone: {{ applicant.customer.phone }}
+            </div>
+        {% else %}
+            <p>No applicants found.</p>
+        {% endfor %}
+
+        <hr>
+
+        <h3>Mortgage Details</h3>
+
+        <p>Property Value:
+            €{{ "%.2f"|format(application.property_value) }}
+        </p>
+
+        <p>Mortgage Amount:
+            €{{ "%.2f"|format(application.mortgage_amount) }}
+        </p>
+
+        <p>Deposit:
+            €{{ "%.2f"|format(application.deposit_amount) }}
+        </p>
+
+        <p>Mortgage Term:
+            {{ application.mortgage_term }} years
+        </p>
+
+        <p>Status: {{ application.application_status }}</p>
+
+        <p>Application Date:
+            {{ application.application_date.strftime('%d/%m/%Y') }}
+        </p>
+
+        <a href="{{ url_for('edit_application', id=application.id) }}">
+            Edit Application
+        </a>
+
+    </div>
+</section>
+
+<section>
+    <h3>Supporting Documents</h3>
+
+    <ul>
+        {% for document in documents %}
+            <li class="card">
+                <strong>{{ document.document_name }}</strong>
+
+                <p>Type: {{ document.document_type }}</p>
+
+                <p>Status: {{ document.document_status }}</p>
+
+                {% if document.date_received %}
+                    <p>
+                        Date Received:
+                        {{ document.date_received.strftime('%d/%m/%Y') }}
+                    </p>
+                {% else %}
+                    <p>Not yet received</p>
+                {% endif %}
+            </li>
+        {% else %}
+            <li class="muted">
+                No documents have been added to this application.
+            </li>
+        {% endfor %}
+    </ul>
+</section>
+
+<a href="{{ url_for('applications') }}">Back to Applications</a>
+
+{% endblock %}

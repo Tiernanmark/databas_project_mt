@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section>
+    <h2>Edit Mortgage Application</h2>
+
+    <form action="{{ url_for('edit_application', id=application.id) }}" method="POST" class="card">
+
+        <label for="property_value">Property Value (€)</label>
+        <input
+            type="number"
+            name="property_value"
+            id="property_value"
+            value="{{ application.property_value }}"
+            min="1"
+            step="0.01"
+            required
+        >
+
+        <label for="mortgage_amount">Mortgage Amount (€)</label>
+        <input
+            type="number"
+            name="mortgage_amount"
+            id="mortgage_amount"
+            value="{{ application.mortgage_amount }}"
+            min="1"
+            step="0.01"
+            required
+        >
+
+        <label for="deposit_amount">Deposit Amount (€)</label>
+        <input
+            type="number"
+            name="deposit_amount"
+            id="deposit_amount"
+            value="{{ application.deposit_amount }}"
+            min="0"
+            step="0.01"
+            required
+        >
+
+        <label for="mortgage_term">Mortgage Term (Years)</label>
+        <input
+            type="number"
+            name="mortgage_term"
+            id="mortgage_term"
+            value="{{ application.mortgage_term }}"
+            min="1"
+            max="40"
+            required
+        >
+
+        <button type="submit">Update Application</button>
+    </form>
+
+    <a href="{{ url_for('view_application', id=application.id) }}">
+        Cancel
+    </a>
+</section>
+{% endblock %}
