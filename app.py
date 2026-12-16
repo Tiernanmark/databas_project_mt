@@ -143,6 +143,55 @@ def edit_application(id):
 
 # DOCUMENTS
 
-@app.route('/documents')
+@app.route('/documents', methods=['GET', 'POST'])
 def documents():
-    return render_template('documents.html')
+    if request.method == 'POST':
+    
+        document = Document(
+            application_id=request.form['application_id'],
+            document_name=request.form['document_name'].strip(),
+            document_type=request.form['document_type'],
+            document_status=request.form['document_status'],
+            date_received=date.today()
+        )
+    
+        db.session.add(document)
+        db.session.commit()
+        return redirect(url_for('documents'))
+    
+    return render_template(
+            'documents.html', 
+            documents=Document.query.all(), 
+            applications=Application.query.all()
+            )
+    
+@app.route('/documents/<int:id>/edit', methods=['GET', 'POST'])
+def edit_document(id):
+
+    document = db.get_or_404(Document, id)
+
+    if request.method == 'POST':
+
+        document_name=request.form['document_name'].strip()
+        document_type=request.form['document_type']
+        document_status=request.form['document_status']
+
+        db.session.commit()
+
+        return redirect(url_for('documents'))
+
+    return render_template(
+        'edit_document.html',
+        document=document
+    )
+
+@app.route('/documents/<int:id>/delete', methods=['POST'])
+def delete_document(id):
+    document = db.get_or_404(Document, id)
+    db.session.delete(document)
+    db.session.commit()
+    return redirect(url_for('documents'))
+    
+    
+    
+    

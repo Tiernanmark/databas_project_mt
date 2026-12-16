@@ -1,0 +1,73 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section>
+
+    <h2>Edit Document</h2>
+
+    <form action="{{ url_for('edit_document', id=document.id) }}"
+          method="POST"
+          class="card">
+
+        <label for="document_name">Document Name</label>
+        <input
+            type="text"
+            name="document_name"
+            id="document_name"
+            value="{{ document.document_name }}"
+            required
+        >
+
+        <label for="document_type">Document Type</label>
+        <select name="document_type" id="document_type" required>
+
+            <option value="Identification"
+                {% if document.document_type == 'Identification' %}selected{% endif %}>
+                Identification
+            </option>
+
+            <option value="Income"
+                {% if document.document_type == 'Income' %}selected{% endif %}>
+                Income
+            </option>
+
+            <option value="Bank Statement"
+                {% if document.document_type == 'Bank Statement' %}selected{% endif %}>
+                Bank Statement
+            </option>
+
+            <option value="Other"
+                {% if document.document_type == 'Other' %}selected{% endif %}>
+                Other
+            </option>
+
+        </select>
+
+        <label for="document_status">Document Status</label>
+        <select name="document_status" id="document_status" required>
+
+            <option value="Outstanding"
+                {% if document.document_status == 'Outstanding' %}selected{% endif %}>
+                Outstanding
+            </option>
+
+            <option value="Received"
+                {% if document.document_status == 'Received' %}selected{% endif %}>
+                Received
+            </option>
+
+        </select>
+
+        <button type="submit">Save Changes</button>
+
+        <a href="{{ url_for('documents') }}">
+            Cancel
+        </a>
+
+    </form>
+
+</section>
+
+{% endblock %}
