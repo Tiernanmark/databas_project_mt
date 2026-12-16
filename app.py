@@ -140,6 +140,14 @@ def edit_application(id):
         'edit_application.html',
         application=application
     )
+    
+@app.route('/applications/<int:id>/delete', methods=['POST'])
+def delete_application(id):
+    application = db.get_or_404(Application, id)
+    db.session.delete(application)
+    db.session.commit()
+    return redirect(url_for('applications'))
+        
 
 # DOCUMENTS
 
@@ -172,13 +180,13 @@ def edit_document(id):
 
     if request.method == 'POST':
 
-        document_name=request.form['document_name'].strip()
-        document_type=request.form['document_type']
-        document_status=request.form['document_status']
+        document.document_name = request.form['document_name'].strip()
+        document.document_type = request.form['document_type']
+        document.document_status = request.form['document_status']
 
         db.session.commit()
 
-        return redirect(url_for('documents'))
+    return redirect(url_for('documents'))
 
     return render_template(
         'edit_document.html',
