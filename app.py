@@ -40,11 +40,11 @@ def add_customer():
         return "A customer with this email already exists."
     
     db.session.add(Customer(
-        first_name=request.form['first_name'],
-        last_name=request.form['last_name'],
-        email=request.form['email'],
-        phone=request.form['phone'],
-        address=request.form['address'],
+        first_name=request.form['first_name'].strip(),
+        last_name=request.form['last_name'].strip(),
+        email=request.form['email'].strip(),
+        phone=request.form['phone'].strip(),
+        address=request.form['address'].strip(),
         
     ))
     
@@ -54,15 +54,24 @@ def add_customer():
 @app.route('/customers/<int:customer_id>/edit', methods=['GET', 'POST'])
 def customer_edit(customer_id):
     customer = db.get_or_404(Customer, customer_id)
+    
+    if request.method == 'POST':
+        email = request.form['email'].strip()
+        existing_customer = Customer.query.filter(
+            Customer.email == email,
+            Customer.id != customer_id
+        ).first()
+        if existing_customer:
+            return "A customer with this email already exists."
 
     if request.method == 'GET':
         return render_template('customer_edit.html', customer=customer)
 
-    customer.first_name = request.form['first_name']
-    customer.last_name = request.form['last_name']
-    customer.phone = request.form['phone']
+    customer.first_name = request.form['first_name'].strip()
+    customer.last_name = request.form['last_name'].strip()
+    customer.phone = request.form['phone'].strip()
     customer.email = request.form['email'].strip()
-    customer.address = request.form['address']
+    customer.address = request.form['address'].strip()
 
     db.session.commit()
     return redirect(url_for('customers'))
@@ -208,7 +217,3 @@ def delete_document(id):
     db.session.delete(document)
     db.session.commit()
     return redirect(url_for('documents'))
-    
-    
-    
-    

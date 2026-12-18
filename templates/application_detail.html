@@ -35,15 +35,15 @@
         <h3>Mortgage Details</h3>
 
         <p>Property Value:
-            €{{ "%.2f"|format(application.property_value) }}
+            €{{ application.property_value|round(2) }}
         </p>
 
         <p>Mortgage Amount:
-            €{{ "%.2f"|format(application.mortgage_amount) }}
+            €{{application.mortgage_amount|round(2) }}
         </p>
 
         <p>Deposit:
-            €{{ "%.2f"|format(application.deposit_amount) }}
+            €{{application.deposit_amount|round(2) }}
         </p>
 
         <p>Mortgage Term:

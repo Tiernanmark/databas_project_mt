@@ -21,40 +21,46 @@
         <label for="document_type">Document Type</label>
         <select name="document_type" id="document_type" required>
 
-            <option value="Identification"
-                {% if document.document_type == 'Identification' %}selected{% endif %}>
-                Identification
-            </option>
+            {% if document.document_type == 'Identification' %}
+                <option value="Identification" selected>Identification</option>
+            {% else %}
+                <option value="Identification">Identification</option>
+            {% endif %}
 
-            <option value="Income"
-                {% if document.document_type == 'Income' %}selected{% endif %}>
-                Income
-            </option>
+            {% if document.document_type == 'Income' %}
+                <option value="Income" selected>Income</option>
+            {% else %}
+                <option value="Income">Income</option>
+            {% endif %}
 
-            <option value="Bank Statement"
-                {% if document.document_type == 'Bank Statement' %}selected{% endif %}>
-                Bank Statement
-            </option>
+            {% if document.document_type == 'Bank Statement' %}
+                <option value="Bank Statement" selected>Bank Statement</option>
+            {% else %}
+                <option value="Bank Statement">Bank Statement</option>
+            {% endif %}
 
-            <option value="Other"
-                {% if document.document_type == 'Other' %}selected{% endif %}>
-                Other
-            </option>
+            {% if document.document_type == 'Other' %}
+                <option value="Other" selected>Other</option>
+            {% else %}
+                <option value="Other">Other</option>
+            {% endif %}
 
         </select>
 
         <label for="document_status">Document Status</label>
         <select name="document_status" id="document_status" required>
 
-            <option value="Outstanding"
-                {% if document.document_status == 'Outstanding' %}selected{% endif %}>
-                Outstanding
-            </option>
+            {% if document.document_status == 'Outstanding' %}
+                <option value="Outstanding" selected>Outstanding</option>
+            {% else %}
+                <option value="Outstanding">Outstanding</option>
+            {% endif %}
 
-            <option value="Received"
-                {% if document.document_status == 'Received' %}selected{% endif %}>
-                Received
-            </option>
+            {% if document.document_status == 'Received' %}
+                <option value="Received" selected>Received</option>
+            {% else %}
+                <option value="Received">Received</option>
+            {% endif %}
 
         </select>
 
@@ -65,7 +71,6 @@
         </a>
 
     </form>
-    
 
 </section>
 
