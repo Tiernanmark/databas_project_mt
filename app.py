@@ -11,6 +11,11 @@ if app.debug:
         'DATABASE_URL',
         'sqlite:///mortgages.db'
     )
+    
+    app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
+        "pool_pre_ping": True,
+        "pool_recycle": 300,
+    }
 else:
     app.config['SQLALCHEMY_DATABASE_URI'] = os.environ['DATABASE_URL']
 db.init_app(app)
