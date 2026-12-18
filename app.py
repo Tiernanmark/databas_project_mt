@@ -1,4 +1,3 @@
-
 import os
 from datetime import date
 
@@ -37,6 +36,8 @@ def home():
 
 @app.route('/customers')
 def customers():
+    """Retrieves and displays all registered customers."""
+    
     customers = Customer.query.all()
 
     return render_template(
@@ -47,6 +48,8 @@ def customers():
 
 @app.route('/customers/add', methods=['POST'])
 def add_customer():
+    """Creates a new customer after checking for an existing email address."""
+    
     email = request.form['email'].strip()
 
     existing_customer = Customer.query.filter_by(email=email).first()
@@ -69,6 +72,8 @@ def add_customer():
 
 @app.route('/customers/<int:customer_id>/edit', methods=['GET', 'POST'])
 def customer_edit(customer_id):
+    """Displays the customer edit form and updates the customer record."""
+    
     customer = db.get_or_404(Customer, customer_id)
 
     if request.method == 'POST':
@@ -101,6 +106,8 @@ def customer_edit(customer_id):
 
 @app.route('/customers/<int:customer_id>/delete', methods=['POST'])
 def delete_customer(customer_id):
+    """Deletes the selected customer and their associated records."""
+    
     customer = db.get_or_404(Customer, customer_id)
 
     db.session.delete(customer)
@@ -113,6 +120,8 @@ def delete_customer(customer_id):
 
 @app.route('/applications', methods=['GET', 'POST'])
 def applications():
+    """Displays mortgage applications and handles the creation of new applications."""
+    
     if request.method == 'POST':
         application = Application(
             property_value=request.form['property_value'],
@@ -146,6 +155,8 @@ def applications():
 
 @app.route('/applications/<int:id>')
 def view_application(id):
+    """Retrieves and displays an individual mortgage application and its documents."""
+    
     application = db.get_or_404(Application, id)
 
     return render_template(
@@ -157,6 +168,8 @@ def view_application(id):
 
 @app.route('/applications/<int:id>/edit', methods=['GET', 'POST'])
 def edit_application(id):
+    """Displays the application edit form and updates an existing application."""
+    
     application = db.get_or_404(Application, id)
 
     if request.method == 'POST':
@@ -177,6 +190,8 @@ def edit_application(id):
 
 @app.route('/applications/<int:id>/delete', methods=['POST'])
 def delete_application(id):
+    """Deletes the selected mortgage application and its associated records."""
+    
     application = db.get_or_404(Application, id)
 
     db.session.delete(application)
@@ -189,6 +204,8 @@ def delete_application(id):
 
 @app.route('/documents', methods=['GET', 'POST'])
 def documents():
+    """Displays existing documents and handles the addition of new documents."""
+    
     if request.method == 'POST':
         document = Document(
             application_id=request.form['application_id'],
@@ -216,6 +233,8 @@ def documents():
 
 @app.route('/documents/<int:id>/edit', methods=['GET', 'POST'])
 def edit_document(id):
+    """Displays the document edit form and updates an existing document."""
+    
     document = db.get_or_404(Document, id)
 
     if request.method == 'POST':
@@ -240,6 +259,8 @@ def edit_document(id):
 
 @app.route('/documents/<int:id>/delete', methods=['POST'])
 def delete_document(id):
+    """Deletes the selected document from the database."""
+    
     document = db.get_or_404(Document, id)
 
     db.session.delete(document)
