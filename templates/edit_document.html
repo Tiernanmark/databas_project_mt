@@ -7,9 +7,7 @@
 
     <h2>Edit Document</h2>
 
-    <form action="{{ url_for('edit_document', id=document.id) }}"
-          method="POST"
-          class="card">
+    <form action="{{ url_for('edit_document', id=document.id) }}" method="POST" class="card">
 
         <label for="document_name">Document Name</label>
         <input
@@ -67,6 +65,7 @@
         </a>
 
     </form>
+    
 
 </section>
 

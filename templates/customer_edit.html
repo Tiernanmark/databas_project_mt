@@ -3,23 +3,53 @@
 {% block content %}
     <form method="POST" class="card">
         <label for="first_name">First Name</label>
-        <input type="text" name="first_name" id="first_name" value="{{ customer.first_name }}" required>
+        <input 
+        type="text" 
+        name="first_name" 
+        id="first_name" 
+        value="{{ customer.first_name }}" 
+        required
+        >
 
         <label for="last_name">Last Name</label>
-        <input type="text" name="last_name" id="last_name" value="{{ customer.last_name }}" required>
+        <input 
+        type="text" 
+        name="last_name" 
+        id="last_name" 
+        value="{{ customer.last_name }}" 
+        required
+        >
 
         <label for="email">Email</label>
-        <input type="email" name="email" id="email" value="{{ customer.email }}" required>
+        <input 
+        type="email" 
+        name="email" 
+        id="email" 
+        value="{{ customer.email }}" 
+        required
+        >
 
         <label for="phone">Phone</label>
-        <input type="tel" name="phone" id="phone" value="{{ customer.phone }}" required>
+        <input 
+        type="tel" 
+        name="phone" 
+        id="phone" 
+        value="{{ customer.phone }}" 
+        required
+        >
 
         <label for="address">Address</label>
-        <input type="text" name="address" id="address" value="{{ customer.address }}" required>
+        <input 
+        type="text" 
+        name="address" 
+        id="address" 
+        value="{{ customer.address }}" 
+        required
+        >
 
 
 
-        <button type="submit">Update Book</button>
+        <button type="submit">Update Customer</button>
     </form>
 
     <a href="{{ url_for('customers') }}">← Back to Customers</a>

@@ -1,9 +1,72 @@
 {% extends "base.html" %}
-
 {% block content %}
     <section>
         <h2>Mortgage Application Tracker</h2>
         <p>Welcome to your mortgage application tracker.</p>
         <p>Manage customers, mortgage applications and supporting documents.</p>
+    </section>
+    <section>
+        <h2>Existing Applications</h2>
+
+        <ul>
+            {% for application in applications %}
+
+                <li class="card">
+
+                    <strong>Application #{{ application.id }}</strong>
+
+                    {% for applicant in application.applicants %}
+                        <div class="muted">
+                            Customer:
+                            {{ applicant.customer.first_name }}
+                            {{ applicant.customer.last_name }}
+                            ({{ applicant.applicant_type }})
+                        </div>
+                    {% endfor %}
+
+                    <div class="muted">
+                        Property Value: €{{ application.property_value }}
+                    </div>
+
+                    <div class="muted">
+                        Mortgage Amount: €{{ application.mortgage_amount }}
+                    </div>
+
+                    <div class="muted">
+                        Deposit: €{{ application.deposit_amount }}
+                    </div>
+
+                    <div class="muted">
+                        Mortgage Term: {{ application.mortgage_term }} years
+                    </div>
+
+                    <div class="muted">
+                        Status: {{ application.application_status }}
+                    </div>
+
+                    <div class="row">
+                        <a href="{{ url_for('view_application', id=application.id) }}">
+                            View
+                        </a>
+
+                        <a href="{{ url_for('edit_application', id=application.id) }}">
+                            Edit
+                        </a>
+                        <form action="{{ url_for('delete_application', id=application.id) }}"
+                            method="POST"
+                            onsubmit="return confirm('Delete this application?');">
+
+                            <button type="submit" class="danger-link">
+                                Delete
+                            </button>
+                        </form>
+                    </div>
+
+                </li>
+
+            {% else %}
+                <li class="muted">No applications found.</li>
+            {% endfor %}
+        </ul>
     </section>
 {% endblock %}

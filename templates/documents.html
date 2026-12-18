@@ -47,62 +47,60 @@
 <section>
     <h2>Mortgage Documents</h2>
 
-    <ul>
-        {% for document in documents %}
+    {% for application_id, app_docs in documents | groupby('application_id') %}
+        <div class="card">
+            <h3>Application #{{ application_id }}</h3>
 
-            <li class="card">
+            <ul>
+                {% for document in app_docs %}
 
-                <strong>{{ document.document_name }}</strong>
+                    <li class="doc-item">
 
-                <div class="muted">
-                    Application #{{ document.application_id }}
-                </div>
+                        <strong>{{ document.document_name }}</strong>
 
-                <div class="muted">
-                    Type: {{ document.document_type }}
-                </div>
+                        <div class="muted">
+                            Type: {{ document.document_type }}
+                        </div>
 
-                <div class="muted">
-                    Status: {{ document.document_status }}
-                </div>
+                        <div class="muted">
+                            Status: {{ document.document_status }}
+                        </div>
 
-                <div class="muted">
-                    Date Received:
-                    {% if document.date_received %}
-                        {{ document.date_received.strftime('%d/%m/%Y') }}
-                    {% else %}
-                        Not Received
-                    {% endif %}
-                </div>
+                        <div class="muted">
+                            Date Received:
+                            {% if document.date_received %}
+                                {{ document.date_received.strftime('%d/%m/%Y') }}
+                            {% else %}
+                                Not Received
+                            {% endif %}
+                        </div>
 
-                <div class="row">
+                        <div class="row">
 
-                    <a href="{{ url_for('edit_document', id=document.id) }}">
-                        Edit
-                    </a>
+                            <a href="{{ url_for('edit_document', id=document.id) }}">
+                                Edit
+                            </a>
 
-                    <form action="{{ url_for('delete_document', id=document.id) }}"
-                          method="POST"
-                          onsubmit="return confirm('Delete this document?');">
+                            <form action="{{ url_for('delete_document', id=document.id) }}"
+                                  method="POST"
+                                  onsubmit="return confirm('Delete this document?');">
 
-                        <button type="submit" class="danger-link">
-                            Delete
-                        </button>
+                                <button type="submit" class="danger-link">
+                                    Delete
+                                </button>
 
-                    </form>
+                            </form>
 
-                </div>
+                        </div>
 
-            </li>
+                    </li>
 
-        {% else %}
-
-            <li class="muted">
-                No documents found.
-            </li>
-
-        {% endfor %}
-    </ul>
+                {% endfor %}
+            </ul>
+        </div>
+    {% else %}
+        <p class="muted">No documents found.</p>
+    {% endfor %}
 
 </section>
 

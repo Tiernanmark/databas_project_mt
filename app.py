@@ -20,7 +20,8 @@ with app.app_context():
     
 @app.route('/')
 def home():
-    return render_template('index.html')
+    applications = Application.query.all()
+    return render_template('index.html', applications=applications)
 
 # CUSTOMERS
 
@@ -160,7 +161,10 @@ def documents():
             document_name=request.form['document_name'].strip(),
             document_type=request.form['document_type'],
             document_status=request.form['document_status'],
-            date_received=date.today()
+            date_received=(
+                date.today()
+                if request.form['document_status']=='Received'
+                else None)  
         )
     
         db.session.add(document)
@@ -183,10 +187,15 @@ def edit_document(id):
         document.document_name = request.form['document_name'].strip()
         document.document_type = request.form['document_type']
         document.document_status = request.form['document_status']
+        document.date_received=(
+            date.today()
+            if document.document_status=='Received'
+            else None
+        )
 
         db.session.commit()
 
-    return redirect(url_for('documents'))
+        return redirect(url_for('documents'))
 
     return render_template(
         'edit_document.html',
