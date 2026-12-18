@@ -1,10 +1,9 @@
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import UniqueConstraint
 
-
 db = SQLAlchemy()
 
-
+"""Stores customer personal and contact information."""
 class Customer(db.Model):
     __tablename__ = 'customers'
 
@@ -26,9 +25,10 @@ class Customer(db.Model):
     )
 
     def __repr__(self):
+        """Returns a readable representation of the customer."""
         return f'<Customer {self.first_name} {self.last_name}>'
 
-
+"""Stores mortgage application and property financial details."""
 class Application(db.Model):
     __tablename__ = 'applications'
 
@@ -53,12 +53,14 @@ class Application(db.Model):
     )
 
     def __repr__(self):
+        """Returns a readable representation of the application."""
         return f'<Application {self.id}>'
 
-
+"""Links customers to mortgage applications and records their applicant type."""
 class ApplicationCustomer(db.Model):
     __tablename__ = 'application_customers'
 
+    """many-to-many relationship between customers and applications."""
     __table_args__ = (
         UniqueConstraint('customer_id', 'application_id'),
     )
@@ -90,9 +92,10 @@ class ApplicationCustomer(db.Model):
     )
 
     def __repr__(self):
+        """Returns a readable representation of the customer-application link."""
         return f'<ApplicationCustomer {self.id}>'
 
-
+"""Stores documents submitted in support of mortgage applications."""
 class Document(db.Model):
     __tablename__ = 'documents'
 
@@ -115,4 +118,5 @@ class Document(db.Model):
     )
 
     def __repr__(self):
+        """Returns a readable representation of the document."""
         return f'<Document {self.id}>'

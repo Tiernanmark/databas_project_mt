@@ -1,10 +1,8 @@
 import os
+
 from datetime import date
-
 from flask import Flask, render_template, request, redirect, url_for
-
 from models import db, Customer, Application, ApplicationCustomer, Document
-
 
 app = Flask(__name__)
 
@@ -15,7 +13,6 @@ if app.debug:
     )
 else:
     app.config['SQLALCHEMY_DATABASE_URI'] = os.environ['DATABASE_URL']
-
 db.init_app(app)
 
 with app.app_context():
@@ -31,9 +28,7 @@ def home():
         applications=applications
     )
 
-
-# CUSTOMERS
-
+# CUSTOMER ROUTES
 @app.route('/customers')
 def customers():
     """Retrieves and displays all registered customers."""
@@ -44,7 +39,6 @@ def customers():
         'customers.html',
         customers=customers
     )
-
 
 @app.route('/customers/add', methods=['POST'])
 def add_customer():
@@ -68,7 +62,6 @@ def add_customer():
     db.session.commit()
 
     return redirect(url_for('customers'))
-
 
 @app.route('/customers/<int:customer_id>/edit', methods=['GET', 'POST'])
 def customer_edit(customer_id):
@@ -103,7 +96,6 @@ def customer_edit(customer_id):
 
     return redirect(url_for('customers'))
 
-
 @app.route('/customers/<int:customer_id>/delete', methods=['POST'])
 def delete_customer(customer_id):
     """Deletes the selected customer and their associated records."""
@@ -115,9 +107,7 @@ def delete_customer(customer_id):
 
     return redirect(url_for('customers'))
 
-
-# APPLICATIONS
-
+# APPLICATION ROUTES
 @app.route('/applications', methods=['GET', 'POST'])
 def applications():
     """Displays mortgage applications and handles the creation of new applications."""
@@ -152,7 +142,6 @@ def applications():
         customers=Customer.query.all()
     )
 
-
 @app.route('/applications/<int:id>')
 def view_application(id):
     """Retrieves and displays an individual mortgage application and its documents."""
@@ -164,7 +153,6 @@ def view_application(id):
         application=application,
         documents=Document.query.filter_by(application_id=id).all()
     )
-
 
 @app.route('/applications/<int:id>/edit', methods=['GET', 'POST'])
 def edit_application(id):
@@ -187,7 +175,6 @@ def edit_application(id):
         application=application
     )
 
-
 @app.route('/applications/<int:id>/delete', methods=['POST'])
 def delete_application(id):
     """Deletes the selected mortgage application and its associated records."""
@@ -200,8 +187,7 @@ def delete_application(id):
     return redirect(url_for('applications'))
 
 
-# DOCUMENTS
-
+# DOCUMENT ROUTES
 @app.route('/documents', methods=['GET', 'POST'])
 def documents():
     """Displays existing documents and handles the addition of new documents."""
@@ -230,7 +216,6 @@ def documents():
         applications=Application.query.all()
     )
 
-
 @app.route('/documents/<int:id>/edit', methods=['GET', 'POST'])
 def edit_document(id):
     """Displays the document edit form and updates an existing document."""
@@ -255,7 +240,6 @@ def edit_document(id):
         'edit_document.html',
         document=document
     )
-
 
 @app.route('/documents/<int:id>/delete', methods=['POST'])
 def delete_document(id):

@@ -34,7 +34,7 @@ SQLAlchemy relationships and cascading deletes maintain the relationships betwee
 
 The following diagram illustrates the database structure and relationships.
 
-![Mortgage Application Tracker database schema](docs/database_schema.webp)
+![Mortgage Application Tracker database schema](./docs/img/database_schema.webp)
 
 ## Website Pages
 
@@ -106,54 +106,16 @@ mortgage_application_tracker/
 1. Clone the repository:
 
    ```bash
-   git clone <your-github-repository-url>
+   git clone <https://github.com/Tiernanmark/databas_project_mt.git>
    ```
+   
+2. Navigate into the root directory
 
-2. Navigate into the project directory:
-
-   ```bash
-   cd mortgage_application_tracker
-   ```
-
-3. Create and activate a virtual environment:
-
-   ```bash
-   python -m venv venv
-   ```
-
-   Windows:
-
-   ```powershell
-   .\venv\Scripts\Activate.ps1
-   ```
-
-   macOS/Linux:
-
-   ```bash
-   source venv/bin/activate
-   ```
+3. Create and activate a virtual
 
 4. Install the required dependencies:
 
-   ```bash
-   pip install -r requirements.txt
-   ```
-
 5. Configure the database.
-
-   For local development using SQLite:
-
-   Windows PowerShell:
-
-   ```powershell
-   $env:DATABASE_URL = "sqlite:///mortgages.db"
-   ```
-
-   macOS/Linux:
-
-   ```bash
-   export DATABASE_URL="sqlite:///mortgages.db"
-   ```
 
 6. Start the Flask application:
 
@@ -169,13 +131,18 @@ mortgage_application_tracker/
 
 ## Deployment
 
-The application is configured for deployment using PostgreSQL as the production database.
+The application is deployed using Render for hosting and Neon for the PostgreSQL database.
 
-Add the PostgreSQL database connection string as an environment variable named `DATABASE_URL` in the hosting platform.
+- Hosting Platform: Render – Hosts the Flask web application.
 
-**Live Website:** Add deployed URL here.
+- Database Provider: Neon – Provides the hosted PostgreSQL database.
 
-**GitHub Repository:** Add repository URL here.
+- Database Connection: The Neon PostgreSQL connection string is configured as an environment variable (DATABASE_URL) in the Render dashboard. This allows the application to connect securely to the production database without exposing database credentials in the source code.
+
+**Live Website**: https://database-project-mt.onrender.com
+
+**GitHub Repository**: https://github.com/Tiernanmark/databas_project_mt.git
+
 
 ## Use of AI
 
@@ -216,6 +183,8 @@ Poppins was sourced from [Google Fonts](https://fonts.google.com/).
 ### Ferdia O'Brien - Director of Engineering - Scorebuddy
 
 - Reviewed and critiqued the code where needed
+- Reviewed deployment and identified where issues may occur
+- Noted future improvements and advised on alternative industry standards/practices
 
 All AI suggestions were reviewed and considered in the context of the
 assignment requirements.
