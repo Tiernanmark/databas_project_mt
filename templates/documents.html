@@ -1,107 +1,96 @@
+
 {% extends "base.html" %}
 
 {% block content %}
+    <section>
+        <h2>Add Document</h2>
 
-<section>
-    <h2>Add Document</h2>
+        <form action="{{ url_for('documents') }}"
+              method="POST"
+              class="card">
 
-    <form action="{{ url_for('documents') }}" method="POST" class="card">
+            <label for="application_id">Mortgage Application</label>
+            <select name="application_id" id="application_id" required>
+                <option value="">Select Application</option>
 
-        <label for="application_id">Mortgage Application</label>
-        <select name="application_id" id="application_id" required>
-
-            <option value="">Select Application</option>
-
-            {% for application in applications %}
-                <option value="{{ application.id }}">
-                    Application #{{ application.id }}
-                </option>
-            {% endfor %}
-
-        </select>
-
-        <label for="document_name">Document Name</label>
-        <input type="text" name="document_name"
-               id="document_name" required>
-
-        <label for="document_type">Document Type</label>
-        <select name="document_type" id="document_type" required>
-            <option value="">Select Type</option>
-            <option value="Identification">Identification</option>
-            <option value="Income">Income</option>
-            <option value="Bank Statement">Bank Statement</option>
-            <option value="Other">Other</option>
-        </select>
-
-        <label for="document_status">Document Status</label>
-        <select name="document_status" id="document_status" required>
-            <option value="Outstanding">Outstanding</option>
-            <option value="Received">Received</option>
-        </select>
-
-        <button type="submit">Add Document</button>
-
-    </form>
-</section>
-
-<section>
-    <h2>Mortgage Documents</h2>
-
-    {% for application_id, app_docs in documents | groupby('application_id') %}
-        <div class="card">
-            <h3>Application #{{ application_id }}</h3>
-
-            <ul>
-                {% for document in app_docs %}
-
-                    <li class="doc-item">
-
-                        <strong>{{ document.document_name }}</strong>
-
-                        <div class="muted">
-                            Type: {{ document.document_type }}
-                        </div>
-
-                        <div class="muted">
-                            Status: {{ document.document_status }}
-                        </div>
-
-                        <div class="muted">
-                            Date Received:
-                            {% if document.date_received %}
-                                {{ document.date_received.strftime('%d/%m/%Y') }}
-                            {% else %}
-                                Not Received
-                            {% endif %}
-                        </div>
-
-                        <div class="row">
-
-                            <a href="{{ url_for('edit_document', id=document.id) }}">
-                                Edit
-                            </a>
-
-                            <form action="{{ url_for('delete_document', id=document.id) }}"
-                                  method="POST"
-                                  onsubmit="return confirm('Delete this document?');">
-
-                                <button type="submit" class="danger-link">
-                                    Delete
-                                </button>
-
-                            </form>
-
-                        </div>
-
-                    </li>
-
+                {% for application in applications %}
+                    <option value="{{ application.id }}">
+                        Application #{{ application.id }}
+                    </option>
                 {% endfor %}
-            </ul>
-        </div>
-    {% else %}
-        <p class="muted">No documents found.</p>
-    {% endfor %}
+            </select>
 
-</section>
+            <label for="document_name">Document Name</label>
+            <input type="text" name="document_name"
+                   id="document_name" required>
 
+            <label for="document_type">Document Type</label>
+            <select name="document_type" id="document_type" required>
+                <option value="">Select Type</option>
+                <option value="Identification">Identification</option>
+                <option value="Income">Income</option>
+                <option value="Bank Statement">Bank Statement</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="document_status">Document Status</label>
+            <select name="document_status" id="document_status" required>
+                <option value="Outstanding">Outstanding</option>
+                <option value="Received">Received</option>
+            </select>
+
+            <button type="submit">Add Document</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>Mortgage Documents</h2>
+
+        {% for application_id, app_docs in documents | groupby('application_id') %}
+            <div class="card">
+                <h3>Application #{{ application_id }}</h3>
+
+                <ul>
+                    {% for document in app_docs %}
+                        <li class="doc-item">
+                            <strong>{{ document.document_name }}</strong>
+
+                            <div class="muted">
+                                Type: {{ document.document_type }}
+                            </div>
+
+                            <div class="muted">
+                                Status: {{ document.document_status }}
+                            </div>
+
+                            <div class="muted">
+                                Date Received:
+                                {% if document.date_received %}
+                                    {{ document.date_received.strftime('%d/%m/%Y') }}
+                                {% else %}
+                                    Not Received
+                                {% endif %}
+                            </div>
+
+                            <div class="row">
+                                <a href="{{ url_for('edit_document', id=document.id) }}">
+                                    Edit
+                                </a>
+
+                                <form action="{{ url_for('delete_document', id=document.id) }}"
+                                      method="POST"
+                                      onsubmit="return confirm('Delete this document?');">
+                                    <button type="submit" class="danger-link">
+                                        Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% else %}
+            <p class="muted">No documents found.</p>
+        {% endfor %}
+    </section>
 {% endblock %}

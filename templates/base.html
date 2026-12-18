@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,37 +10,48 @@
 </head>
 <body>
     <header>
-        <h1><a href="{{ url_for('home') }}">Mortgage Application Tracker</a></h1>
+        <h1>
+            <a href="{{ url_for('home') }}">Mortgage Application Tracker</a>
+        </h1>
     </header>
+
     <nav class="navbar navbar-dark navbar-expand-lg border border-3 border-dark">
         <div class="container">
             <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#mainNav"
-                aria-controls="mainNav"
-                aria-expanded="false"
-                aria-label="Toggle navigation">
+                    data-bs-toggle="collapse"
+                    data-bs-target="#mainNav"
+                    aria-controls="mainNav"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
+
             <div class="collapse navbar-collapse justify-content-center" id="mainNav">
                 <ul class="navbar-nav fs-2 gap-4">
                     <li class="nav-item">
-                        <a class="nav-link btn btn-outline-light px-4 fw-bold " href="{{ url_for('home') }}">
+                        <a class="nav-link btn btn-outline-light px-4 fw-bold"
+                           href="{{ url_for('home') }}">
                             Home
                         </a>
                     </li>
+
                     <li class="nav-item">
-                        <a class="nav-link btn btn-outline-light px-4 fw-bold " href="{{ url_for('customers') }}">
+                        <a class="nav-link btn btn-outline-light px-4 fw-bold"
+                           href="{{ url_for('customers') }}">
                             Customers
                         </a>
                     </li>
+
                     <li class="nav-item">
-                        <a class="nav-link btn btn-outline-light px-4 fw-bold " href="{{ url_for('applications') }}">
+                        <a class="nav-link btn btn-outline-light px-4 fw-bold"
+                           href="{{ url_for('applications') }}">
                             Applications
                         </a>
                     </li>
+
                     <li class="nav-item">
-                        <a class="nav-link btn btn-outline-light px-4 fw-bold " href="{{ url_for('documents') }}">
+                        <a class="nav-link btn btn-outline-light px-4 fw-bold"
+                           href="{{ url_for('documents') }}">
                             Documents
                         </a>
                     </li>
@@ -47,14 +59,15 @@
             </div>
         </div>
     </nav>
+
     <main>
         {% block content %}{% endblock %}
     </main>
+
     <footer>
-        <p>
-            © Mark Tiernan 2026 all rights reserved
-        </p>
+        <p>© Mark Tiernan 2026 all rights reserved</p>
     </footer>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
 </body>
 </html>

@@ -2,76 +2,69 @@
 {% extends "base.html" %}
 
 {% block content %}
+    <section>
+        <h2>Edit Document</h2>
 
-<section>
+        <form action="{{ url_for('edit_document', id=document.id) }}"
+              method="POST"
+              class="card">
 
-    <h2>Edit Document</h2>
+            <label for="document_name">Document Name</label>
+            <input
+                type="text"
+                name="document_name"
+                id="document_name"
+                value="{{ document.document_name }}"
+                required
+            >
 
-    <form action="{{ url_for('edit_document', id=document.id) }}" method="POST" class="card">
+            <label for="document_type">Document Type</label>
+            <select name="document_type" id="document_type" required>
+                {% if document.document_type == 'Identification' %}
+                    <option value="Identification" selected>Identification</option>
+                {% else %}
+                    <option value="Identification">Identification</option>
+                {% endif %}
 
-        <label for="document_name">Document Name</label>
-        <input
-            type="text"
-            name="document_name"
-            id="document_name"
-            value="{{ document.document_name }}"
-            required
-        >
+                {% if document.document_type == 'Income' %}
+                    <option value="Income" selected>Income</option>
+                {% else %}
+                    <option value="Income">Income</option>
+                {% endif %}
 
-        <label for="document_type">Document Type</label>
-        <select name="document_type" id="document_type" required>
+                {% if document.document_type == 'Bank Statement' %}
+                    <option value="Bank Statement" selected>Bank Statement</option>
+                {% else %}
+                    <option value="Bank Statement">Bank Statement</option>
+                {% endif %}
 
-            {% if document.document_type == 'Identification' %}
-                <option value="Identification" selected>Identification</option>
-            {% else %}
-                <option value="Identification">Identification</option>
-            {% endif %}
+                {% if document.document_type == 'Other' %}
+                    <option value="Other" selected>Other</option>
+                {% else %}
+                    <option value="Other">Other</option>
+                {% endif %}
+            </select>
 
-            {% if document.document_type == 'Income' %}
-                <option value="Income" selected>Income</option>
-            {% else %}
-                <option value="Income">Income</option>
-            {% endif %}
+            <label for="document_status">Document Status</label>
+            <select name="document_status" id="document_status" required>
+                {% if document.document_status == 'Outstanding' %}
+                    <option value="Outstanding" selected>Outstanding</option>
+                {% else %}
+                    <option value="Outstanding">Outstanding</option>
+                {% endif %}
 
-            {% if document.document_type == 'Bank Statement' %}
-                <option value="Bank Statement" selected>Bank Statement</option>
-            {% else %}
-                <option value="Bank Statement">Bank Statement</option>
-            {% endif %}
+                {% if document.document_status == 'Received' %}
+                    <option value="Received" selected>Received</option>
+                {% else %}
+                    <option value="Received">Received</option>
+                {% endif %}
+            </select>
 
-            {% if document.document_type == 'Other' %}
-                <option value="Other" selected>Other</option>
-            {% else %}
-                <option value="Other">Other</option>
-            {% endif %}
+            <button type="submit">Save Changes</button>
 
-        </select>
-
-        <label for="document_status">Document Status</label>
-        <select name="document_status" id="document_status" required>
-
-            {% if document.document_status == 'Outstanding' %}
-                <option value="Outstanding" selected>Outstanding</option>
-            {% else %}
-                <option value="Outstanding">Outstanding</option>
-            {% endif %}
-
-            {% if document.document_status == 'Received' %}
-                <option value="Received" selected>Received</option>
-            {% else %}
-                <option value="Received">Received</option>
-            {% endif %}
-
-        </select>
-
-        <button type="submit">Save Changes</button>
-
-        <a href="{{ url_for('documents') }}">
-            Cancel
-        </a>
-
-    </form>
-
-</section>
-
+            <a href="{{ url_for('documents') }}">
+                Cancel
+            </a>
+        </form>
+    </section>
 {% endblock %}
