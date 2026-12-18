@@ -5,9 +5,8 @@
     --primary: #2463A6;
     --background: #F4F6F9;
     --text: #263445;
-    --muted: #64748B;
+    --muted: #415063;
     --border: #E2E8F0;
-    --success: #23845B;
 }
 
 body {
@@ -18,27 +17,59 @@ body {
     line-height: 1.6;
 }
 
+header {
+    background-color: #A9C9EC;
+    margin: 0;
+    padding: 0;
+}
+
+/* Header */
+header {
+    background-color: #A9C9EC;
+    margin: 0;
+    padding: 2rem;
+}
+
+header h1 {
+    margin: 0;
+}
+
+nav {
+    margin: 0;
+    padding: 1rem 2rem;
+}
+
 /* Headings */
 h1, h2, h3 {
+    font-family: 'Poppins', sans-serif;
     color: var(--navy);
     margin-bottom: 1rem;
 }
 
+h1 {
+    text-align: center;
+    font-size: 3rem;
+}
+
+h1 a {
+    color: inherit;
+    text-decoration: none;
+}
+
 /* Navigation */
 nav {
-    background: navy;
+    background: linear-gradient(navy 0%, rgb(0, 0, 53) 50%, navy 100%);
     padding: 1rem 2rem;
 }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    margin-right: 1.5rem;
-    font-weight: 600;
+nav .nav-link {
+    background-color: transparent;
+    border-radius: 5px;
+    transition: all 0.3s ease;
 }
 
-nav a:hover {
-    color: #A9C9EC;
+nav .nav-link:hover {
+    background-color: #A9C9EC;
 }
 
 /* Main content */
@@ -61,6 +92,12 @@ section {
     margin-bottom: 1rem;
     box-shadow: 0 3px 12px rgba(20, 43, 69, 0.05);
 }
+
+strong {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.5rem;
+}
+
 
 /* Forms */
 input, select, textarea {
