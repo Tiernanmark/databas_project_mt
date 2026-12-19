@@ -32,9 +32,11 @@ SQLAlchemy relationships and cascading deletes maintain the relationships betwee
 
 ## Entity Relationship Diagram
 
-The following diagram illustrates the database structure and relationships.
+The following diagrams illustrates the database structure and relationships.
 
-![Mortgage Application Tracker database schema](./docs/img/database_schema.webp)
+![Database Inital Layout Diagrm](docs\img\database_layout_diagram.png)
+
+![Mortgage Application Tracker database schema](docs/img/database_schema.webp)
 
 ## Website Pages
 
@@ -180,11 +182,14 @@ Poppins was sourced from [Google Fonts](https://fonts.google.com/).
 -   Used to assist with rewording and improving project documentation.
 -   Used to develope a base css styling while developing, testing and debugging.
 
+All AI suggestions were reviewed and considered in the context of the
+assignment requirements.
+
+
 ### Ferdia O'Brien - Director of Engineering - Scorebuddy
 
 - Reviewed and critiqued the code where needed
 - Reviewed deployment and identified where issues may occur
+- Assisted in working out issue between the Database Connection from Nano timing out and Render spinning down the deployment, that resulted in a 502 error
 - Noted future improvements and advised on alternative industry standards/practices
 
-All AI suggestions were reviewed and considered in the context of the
-assignment requirements.
